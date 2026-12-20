@@ -1,0 +1,92 @@
+# Sanitized technical excerpt from the fresh-main on-car test.
+# Allowlisted technical lines only; device/network/phone/media metadata excluded.
+# Fresh daemon expected cksum: 2983348199 2025280; build marker: preopen-v3.
+
+===DAEMON_START_AND_WAL===
+[  14.13] cpd start (pid 213071, build Dec 21 2026 01:36:22, preopen-v3)
+[  14.49] hw: WAL visibility handle ready; early hidden recreation available
+[  14.49] hw: WAL viewport mask available
+
+===VIDEO_TRANSITIONS===
+[  40.52] hw: video input resumed, key frame asked (gated=486, queue cleared=0)
+[  40.64] hw: key frame received, video gate open (0 non-key packets dropped)
+[ 326.13] hw: video input paused, 0 queued packets cleared
+[ 327.65] hw: video input resumed, key frame asked (gated=532, queue cleared=0)
+[ 327.78] hw: key frame received, video gate open (0 non-key packets dropped)
+[ 334.42] hw: video input paused, 0 queued packets cleared
+[ 337.03] hw: preopen viewport masked to 1x1
+[ 337.03] hw: video input resumed, key frame asked (gated=610, queue cleared=0)
+[ 337.03] hw: picture preopen, WAL window held invisible
+[ 337.21] hw: key frame received, video gate open (1 non-key packets dropped)
+[ 338.18] hw: preopen viewport restored
+[ 338.18] hw: picture wanted, preopen ready, WAL window shown
+[ 343.82] hw: video input paused, 0 queued packets cleared
+[ 348.36] hw: preopen viewport masked to 1x1
+[ 348.36] hw: video input resumed, key frame asked (gated=747, queue cleared=0)
+[ 348.36] hw: picture preopen, WAL window held invisible
+[ 348.57] hw: key frame received, video gate open (2 non-key packets dropped)
+[ 349.76] hw: preopen viewport restored
+[ 349.76] hw: picture wanted, preopen ready, WAL window shown
+[ 354.87] hw: video input paused, 0 queued packets cleared
+[ 365.67] hw: preopen viewport masked to 1x1
+[ 365.67] hw: video input resumed, key frame asked (gated=1072, queue cleared=0)
+[ 365.67] hw: picture preopen, WAL window held invisible
+[ 365.78] hw: key frame received, video gate open (3 non-key packets dropped)
+[ 366.84] hw: preopen viewport restored
+[ 366.84] hw: picture wanted, preopen ready, WAL window shown
+
+===PLUGIN_EVENTS===
+16.687 parking sensors: CDS handler for sensors.PDCStatus registered 0
+16.690 PDCStatus 2
+40.457 auto: CarPlay session started 0
+326.095 preopen cancelled 0
+334.364 preopen cancelled 0
+334.364 PDCStatus 1
+334.365 parking view on, back wanted 1
+334.365 parking view on -> hide 0
+336.993 PDCStatus 2
+336.993 parking view off, back wanted 1
+336.994 preopen requested 0
+336.995 parking view off 0
+338.136 hold page has the focus, back done 0
+343.725 preopen cancelled 0
+343.726 PDCStatus 1
+343.727 parking view on, back wanted 1
+343.728 parking view on -> hide 0
+348.327 PDCStatus 2
+348.328 parking view off, back wanted 1
+348.329 preopen requested 0
+348.331 parking view off 0
+349.718 hold page has the focus, back done 0
+354.859 preopen cancelled 0
+354.860 PDCStatus 1
+354.861 parking view on, back wanted 1
+354.862 parking view on -> hide 0
+365.645 PDCStatus 2
+365.646 parking view off, back wanted 1
+365.646 preopen requested 0
+365.648 parking view off 0
+366.813 hold page has the focus, back done 0
+
+===FINAL_DECODER_STATS===
+  431.000 stats 5.0 s: 151 decoded (30.0/s), 151 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 0.5 ms (max 1.0), upload 0.3 ms (max 1.0)
+  431.000 hw: 11089 pictures decoded by the car, 0 errors so far
+
+===FILES===
+2983348199    2025280 /fs/sda0/carplay/cpd
+4130188013    2025280 /fs/sda0/carplay/cpd.oncar-preopen-v3-tested
+ 102603378    2018252 /fs/sda0/carplay/nbt_decoder
+1724484724      36064 /var/opt/hmi/data/rw/Plugins/NbtCarPlay/libNbtCarPlay.so
+===PREOPEN_FILE===
+missing
+===STALE===
+0
+===GUARD===
+===proven===
+preopen-v2-2026.12.19
+===boots===
+0
+===cpd-boots===
+0
+===STATE===
+state=running
