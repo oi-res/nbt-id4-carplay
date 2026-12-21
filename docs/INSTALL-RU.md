@@ -1,6 +1,6 @@
 # NBT ID4 CarPlay wireless — установка и обновление из Windows
 
-[English](../README.md) | [Русский](../README.ru.md) | [Вся документация](README.md)
+[Главная](../README.ru.md) | [Вся документация](README.md)
 
 > [!IMPORTANT]
 > **Релиз:** [v2026.12.21-rc.1](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.21-rc.1). Используйте только `NBT-CarPlay-preopen-v3-clean-main.zip` из этого релиза и сверьте SHA-256 ZIP со значением на странице релиза. Старые файлы из `carplay/` и `dist/` не заменяют этот пакет.
