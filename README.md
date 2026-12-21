@@ -1,4 +1,4 @@
-# NBT ID4 CarPlay — maintained fork
+# NBT ID4 CarPlay wireless
 
 Apple CarPlay on the factory BMW NBT head unit (original NBT / iDrive ID4, not NBT Evo) through a Carlinkit CPC200-CCPA-compatible USB adapter.
 
@@ -14,19 +14,18 @@ The integrated `preopen-v3` daemon and `preopen-v2` / `guard-v2` plugin have bee
 - Verified: ordinary iDrive menu behavior, camera/PDC → CarPlay returns, full updating picture, music and hands-free calls in the tested configuration.
 - Not a compatibility promise: other head units, software levels and adapters remain untested.
 - A brief flash in the opposite **CarPlay → PDC** direction remains a known limitation.
-- **No Release or Pre-release containing this configuration has been published yet.** Do not treat the documentation as proof that a download is already available; actual availability is determined by the [Releases page](https://github.com/oi-res/nbt-id4-carplay/releases).
+- Download RC1 only from the [Releases page](https://github.com/oi-res/nbt-id4-carplay/releases). If `NBT-CarPlay-preopen-v3-clean-main.zip` is absent there, the package is not available; do not substitute older files.
 
 See [the validation report and sanitized evidence](docs/PREOPEN-V3-VALIDATION.md).
 
-## Documentation
+## Что нужно сделать
 
-| Document | Purpose |
-|---|---|
-| [Ручная установка и обновление](docs/INSTALL-RU.md) | Detailed Windows PowerShell 5.1 / `cmd.exe` procedure, verification, sleep-based restart and rollback |
-| [Проверка `preopen-v3`](docs/PREOPEN-V3-VALIDATION.md) | Exact source revision, binary hashes, host tests, on-car results, known limits and privacy rules |
-| [Legacy payloads and installers](docs/LEGACY.md) | What the old `carplay/` and `dist/` files are, and why they are not the updated release |
+- **Установить или обновить CarPlay:** откройте [понятную пошаговую инструкцию](docs/INSTALL-RU.md) и выполняйте её по порядку.
+- **CarPlay уже установлен, нужен автомобильный микрофон:** выполните только [короткую настройку `mic=car`](docs/INSTALL-RU.md#mic-car). Переустанавливать пакет не требуется.
+- **Проверить результаты теста:** откройте [отчёт и обезличенные технические данные](docs/PREOPEN-V3-VALIDATION.md).
+- **Разобраться в старых файлах:** см. [Legacy payloads and installers](docs/LEGACY.md).
 
-The manual installation guide describes the planned Pre-release package layout. Until that package appears under Releases, its download step is intentionally not actionable.
+The installation guide matches the RC1 package layout. Actual download availability is determined only by the Releases page.
 
 ## Important: old binaries are still old
 
