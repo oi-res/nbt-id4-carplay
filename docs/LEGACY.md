@@ -1,6 +1,6 @@
 # Legacy payloads and installers
 
-[English](LEGACY.md) | [Русский](../README.ru.md#что-нужно-сделать)
+[Documentation index](README.md) | [Русский обзор проекта](../README.ru.md)
 
 > [!WARNING]
 > **These files are not the current RC1 release.** Use only `NBT-CarPlay-preopen-v3-clean-main.zip` from [v2026.12.21-rc.1](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.21-rc.1), verify its SHA-256 and follow the current [installation guide](INSTALL-RU.md).
