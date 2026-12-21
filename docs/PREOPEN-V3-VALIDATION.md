@@ -1,8 +1,21 @@
-# `preopen-v3`: build and on-car validation
+# RC1 validation: `preopen-v3`
 
-Status date: **2026-12-21**.
+[English](PREOPEN-V3-VALIDATION.md) | [Русское заключение](../README.ru.md#статус-проверки) | [Вся документация](README.md)
 
-This page records evidence for one exact configuration. It is not a general compatibility guarantee and does not announce an already-published Release or Pre-release.
+Status date: **2026-12-21**.  
+Release: [v2026.12.21-rc.1](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.21-rc.1).
+
+This page is the evidence record for the exact binaries in RC1. It is not a general compatibility guarantee. The Releases page is authoritative for package availability and the ZIP SHA-256; the hashes below identify individual components, not the ZIP.
+
+## Summary for users
+
+- Clean QNX build and host test suites passed.
+- The exact fresh daemon passed an on-car smoke test on one BMW X6 F16 2016 with `NBT-B069`, QNX 6.5.0 x86 and a Carlinkit CPC200-CCPA-compatible adapter.
+- Ordinary iDrive menu behavior, camera/PDC → CarPlay returns, full-size updating video, music and hands-free calls worked during that session.
+- No NBT restart, black screen or hang occurred; rollback was not required.
+- A brief **CarPlay → PDC** flash and possible echo with the car microphone remain known limitations.
+
+The rest of this page is intended for technical review. Installation does not require choosing between PREOPEN or guard variants: use the RC1 package as a whole and follow the [installation guide](INSTALL-RU.md).
 
 ## Source and clean build
 
