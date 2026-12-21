@@ -1,79 +1,98 @@
 # NBT ID4 CarPlay wireless
 
+[English](README.md) | [Русский](README.ru.md)
+
 Apple CarPlay on the factory BMW NBT head unit (original NBT / iDrive ID4, not NBT Evo) through a Carlinkit CPC200-CCPA-compatible USB adapter.
 
-This is a **maintained noncommercial fork** of [deeeznuds/nbt-id4-carplay](https://github.com/deeeznuds/nbt-id4-carplay). It is not an official BMW or Carlinkit product and is not presented as an official successor transferred by the original author.
+This is a **maintained noncommercial fork** of [deeeznuds/nbt-id4-carplay](https://github.com/deeeznuds/nbt-id4-carplay). It is not an official BMW or Carlinkit product and is not an officially transferred successor to the original project.
 
-Daemon and plugin development now lives in [oi-res/nbt-next-carplay](https://github.com/oi-res/nbt-next-carplay). This repository is for distribution documentation, verified packages and release evidence.
+This repository contains **release documentation, verified packages and validation evidence**. Daemon and plugin development lives in [oi-res/nbt-next-carplay](https://github.com/oi-res/nbt-next-carplay).
 
-## Current status — 2026-12-21
+> [!IMPORTANT]
+> **Current release: [v2026.12.21-rc.1](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.21-rc.1).** Download only `NBT-CarPlay-preopen-v3-clean-main.zip` from that release and verify the ZIP SHA-256 shown there. Files in `carplay/` and `dist/` are legacy payloads and do not contain the RC1 configuration.
 
-The integrated `preopen-v3` daemon and `preopen-v2` / `guard-v2` plugin have been built from the published source `main` and the fresh daemon has passed an on-car smoke test on one BMW X6 F16 2016 with NBT-B069, QNX 6.5.0 x86.
+## Quick start
 
-- Source commit: [`0970f54fcb8271822beec25d50b62ed43560a2da`](https://github.com/oi-res/nbt-next-carplay/commit/0970f54fcb8271822beec25d50b62ed43560a2da).
-- Verified: ordinary iDrive menu behavior, camera/PDC → CarPlay returns, full updating picture, music and hands-free calls in the tested configuration.
-- Not a compatibility promise: other head units, software levels and adapters remain untested.
-- A brief flash in the opposite **CarPlay → PDC** direction remains a known limitation.
-- Download RC1 only from the [Releases page](https://github.com/oi-res/nbt-id4-carplay/releases). If `NBT-CarPlay-preopen-v3-clean-main.zip` is absent there, the package is not available; do not substitute older files.
+| What do you need? | Where to go |
+|---|---|
+| Install CarPlay for the first time | Download the RC1 ZIP, then follow the [Russian installation guide](docs/INSTALL-RU.md) from the beginning |
+| Update an existing installation | Use the same [installation and update guide](docs/INSTALL-RU.md); make backups before replacing files |
+| Only enable the car microphone | Use the short [`mic=car` guide](docs/MIC-RU.md); reinstalling CarPlay is not required |
+| Check what was tested | Read the [validation summary and technical evidence](docs/PREOPEN-V3-VALIDATION.md) |
+| Understand the old installers and payloads | Read [Legacy payloads and installers](docs/LEGACY.md) |
 
-See [the validation report and sanitized evidence](docs/PREOPEN-V3-VALIDATION.md).
+**Canonical documentation for RC1:** the online Russian installation guide linked above is authoritative for documentation corrections. The `INSTALL-RU.md` inside the original RC1 ZIP is an offline snapshot. If they differ, use the online version; do not substitute different binaries. Starting with the next release, the package and online guide should be generated from the same documented commit.
 
-## Что нужно сделать
+## Supported and tested environments
 
-- **Установить или обновить CarPlay:** откройте [понятную пошаговую инструкцию](docs/INSTALL-RU.md) и выполняйте её по порядку.
-- **CarPlay уже установлен, нужен автомобильный микрофон:** выполните только [короткую настройку `mic=car`](docs/INSTALL-RU.md#mic-car). Переустанавливать пакет не требуется.
-- **Проверить результаты теста:** откройте [отчёт и обезличенные технические данные](docs/PREOPEN-V3-VALIDATION.md).
-- **Разобраться в старых файлах:** см. [Legacy payloads and installers](docs/LEGACY.md).
+| Item | Current status |
+|---|---|
+| Laptop | Windows 10/11, PowerShell 5.1 and OpenSSH client are documented |
+| macOS / Linux | No current RC1 installation guide; old installers must not be treated as RC1 |
+| Head unit | Original BMW NBT / iDrive ID4, QNX 6.5.0 x86 |
+| Actually tested hardware | One BMW X6 F16 2016 with `NBT-B069` |
+| Adapter | Carlinkit CPC200-CCPA-compatible adapter; other adapters remain unverified |
+| Connection | Direct laptop-to-NBT ENET connection without a router |
+| Required preparation | Root SSH, its password and completed `HU_NBT` coding |
 
-The installation guide matches the RC1 package layout. Actual download availability is determined only by the Releases page.
+A successful test on one vehicle is **not a general compatibility promise**. Other head units, software levels and adapters are untested.
 
-## Important: old binaries are still old
+## What RC1 changes for the user
 
-The existing files under `carplay/` and `dist/` are preserved unchanged from the original distribution. **They do not contain `guard-v2`, hidden-video pausing or the verified camera/PDC return changes.** The automatic installers have not been rebuilt for the integrated configuration.
+- Improves camera/PDC → CarPlay returns in the tested configuration, without the intermediate flash observed earlier.
+- Documents SSH activation of `mic=car` with the `miccar` flag, without reinstalling the package or resetting the adapter.
+- Adds lifecycle journaling and separate restart guards for the plugin and daemon.
+- Keeps the original hardware `nbt_decoder` unchanged.
 
-Do not download `NbtCarPlayInstaller.exe`, `NbtCarPlayInstaller-mac.zip`, `cpd_final` or `NbtCarPlay_final.tar` assuming that they match the tested hashes below. Use only a future release package whose own `SHA256SUMS` and documentation identify this configuration.
+A brief flash in the opposite **CarPlay → PDC** direction remains a known limitation. With the car microphone, the remote caller may hear their own echo.
 
-## Verified component identity
+Technical names such as `preopen-v3`, `guard-v2`, WAL and IDR describe the implementation. They are not separate products or additional installation options; see the validation report for details.
 
-| Component | SHA-256 | QNX `cksum` and size |
-|---|---|---|
-| `cpd` | `659dbb1cfd5317f918de5cccbc58441a33ed0e9ea22b77150a4caca0f03cfc55` | `2983348199 2025280` |
-| `libNbtCarPlay.so` | `32bd3bac711602e08491fc556e6d48ab921f458f2abfabf1a6a1a36599495a8a` | `1724484724 36064` |
-| original `nbt_decoder` | `2d5df6c57d27ce8d3eae9057c4a8a1b9eb1afeec0b0a060dce843fb06e3148e9` | `102603378 2018252` |
+## Preparation and safety
 
-The decoder was not modified for `preopen-v3`. The plugin and daemon must be used together for the documented PREOPEN behavior.
+The installation guide explains the prerequisites in detail: unlocking root SSH, `HU_NBT` coding, direct ENET connection and a fully booted NBT.
 
-## Requirements
+> [!WARNING]
+> Use the software at your own risk. Keep the engine running during file operations and perform camera/PDC checks only while parked.
 
-- Original BMW NBT / iDrive ID4 with QNX 6.5.0 x86; the validated hardware identification is `NBT-B069`.
-- Root SSH access over a direct ENET connection. The tested head unit is reachable as `root@169.254.199.99` and may require the legacy SSH options shown in the guide.
-- `HU_NBT` coding completed before installation: `A4A_REMOTE_APPS = aktiv`, `REMOTE_HMI = aktiv`, `CONNECTED_DRIVE = aktiv`.
-- Carlinkit CPC200-CCPA-compatible adapter.
-- A laptop, verified release files and enough time for a full 35–40 minute NBT sleep cycle when the menu restart item is unavailable.
-
-## Safety essentials
-
-- Use at your own risk. Keep the engine running during file operations and perform camera/PDC checks only while parked.
-- Never start a second `cpd`; stop only `cpd` before its replacement.
+- Never start a second `cpd`; stop only `cpd` before replacing it.
 - **Do not stop or manually restart `nbt_decoder`.**
-- Do not use `shutdown`, `mmecli`, `appreset`, `sync` or battery disconnection as installation steps.
-- Upload to staging names, verify checksums and only then activate with `mv`; do not overwrite a running daemon in place.
-- Keep backups. Do not routinely delete `proven`, `boots`, `cpd-boots` or other diagnostic/guard state.
-- After an error, black screen, restart or hang, stop the test and preserve logs instead of repeating transitions.
+- Do not use `shutdown`, `/sbin/shutdown`, `mmecli`, `appreset`, `sync` or battery disconnection as installation steps.
+- Upload to staging names, verify checksums and only then activate files with `mv`; do not overwrite a running daemon in place.
+- Keep backups and do not routinely delete `proven`, `boots`, `cpd-boots` or other diagnostic/guard state.
+- After an error, black screen, restart or hang, stop testing and preserve logs instead of repeating transitions.
 
-The full procedure and rollback are in [docs/INSTALL-RU.md](docs/INSTALL-RU.md).
+## Verification status
 
-## Source and building
+RC1 was built from source commit [`0970f54fcb8271822beec25d50b62ed43560a2da`](https://github.com/oi-res/nbt-next-carplay/commit/0970f54fcb8271822beec25d50b62ed43560a2da). The clean QNX build and host test suites passed. The exact fresh daemon then passed an on-car smoke test on the single configuration listed above.
 
-- Source: [oi-res/nbt-next-carplay](https://github.com/oi-res/nbt-next-carplay).
-- Build entry points: `./build.sh all` and `./build.sh test`.
-- The QNX toolchain is private and must not be republished or included in packages. It is not distributed here.
+The test covered ordinary iDrive menu behavior, camera/PDC → CarPlay returns, full-size updating video, music and hands-free calls. No NBT restart, black screen or hang occurred during that session.
 
-The original `nbt_decoder` comes from the separate [nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) project and retains its own licensing and notices.
+Component hashes, build details, known limits and the sanitized technical log are in the [validation report](docs/PREOPEN-V3-VALIDATION.md). Verify the **ZIP hash on the Releases page**; component hashes inside the validation report are not the ZIP hash.
+
+## Repository map
+
+| Repository | Purpose |
+|---|---|
+| [oi-res/nbt-id4-carplay](https://github.com/oi-res/nbt-id4-carplay) | Distribution documentation, release packages and validation evidence |
+| [oi-res/nbt-next-carplay](https://github.com/oi-res/nbt-next-carplay) | Maintained daemon and plugin source; send code changes here |
+| [deeeznuds/nbt-id4-carplay](https://github.com/deeeznuds/nbt-id4-carplay) | Original distribution and prerequisite background |
+| [deeeznuds/nbt-next-carplay](https://github.com/deeeznuds/nbt-next-carplay) | Original daemon/plugin source project |
+| [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) | Origin of the separate hardware decoder; its own licensing and notices apply |
+
+The QNX toolchain is private and is not distributed here or in release packages. Build entry points in the source repository are `./build.sh all` and `./build.sh test`.
 
 ## Bug reports and privacy
 
-Open an issue with the exact action, observed behavior, relevant technical log lines and component checksums. Raw logs can contain phone/device identifiers, network identifiers and media metadata. **Do not publish raw logs with personal information.** Publish only a reviewed, sanitized excerpt; the supplied evidence file is an allowlisted example.
+Use the [issue tracker](https://github.com/oi-res/nbt-id4-carplay/issues) for installation, release-package and documentation problems. Include:
+
+- vehicle, head-unit identification and adapter;
+- release tag and ZIP/component checksums;
+- the exact action and observed behavior;
+- a reviewed, sanitized excerpt of relevant technical log lines.
+
+> [!CAUTION]
+> Raw logs can contain phone/device identifiers, network identifiers, VINs and media metadata. Do not publish raw logs with personal information. Passwords are never needed in an issue.
 
 ## License and notices
 
@@ -86,3 +105,4 @@ Required Notice: Copyright (c) 2026 Alisher Amanov (https://github.com/deeeznuds
 ```
 
 Third-party components retain their own licenses and notices.
+
