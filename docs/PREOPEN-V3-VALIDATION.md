@@ -1,6 +1,6 @@
 # RC1 validation: `preopen-v3`
 
-[English](PREOPEN-V3-VALIDATION.md) | [Русское заключение](../README.ru.md#статус-проверки) | [Вся документация](README.md)
+[Documentation index](README.md) | [Русское заключение](../README.ru.md#статус-проверки)
 
 Status date: **2026-12-21**.  
 Release: [v2026.12.21-rc.1](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.21-rc.1).
