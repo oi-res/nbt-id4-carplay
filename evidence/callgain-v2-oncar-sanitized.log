@@ -1,0 +1,47 @@
+# Sanitized callgain-v2 on-car excerpt
+# Only allowlisted call/audio/microphone lines are retained; media metadata and console paths are excluded.
+# Repeated overlapping tail output is deduplicated.
+[ 429.15] call: gain 1.00x (saved)
+[ 449.13] audio: stream 1 command 4
+[ 449.13] call: start on stream 1, gain 1.00x
+[ 449.22] mic: car microphones (22050 Hz, 4 channels) -> adapter (16000 Hz mono), gain 4
+[ 449.23] mic: first buffer (2048 bytes)
+[ 449.68] audio: stream 1 decodeType=5 (16000 Hz, 1 ch)
+[ 462.42] audio: stream 1 command 5
+[ 462.42] call: stop on stream 1, gain 1.00x
+[ 462.42] mic: stopped, 1137 buffers taken, 660 packets sent, peak level 9475 of 32767
+[ 462.62] audio: stream 1 decodeType=2 (44100 Hz, 2 ch)
+[ 663.51] call: gain 2.00x (saved)
+[ 704.06] audio: stream 1 command 4
+[ 704.06] call: start on stream 1, gain 2.00x
+[ 704.12] mic: car microphones (22050 Hz, 4 channels) -> adapter (16000 Hz mono), gain 4
+[ 704.13] mic: first buffer (2048 bytes)
+[ 704.49] audio: stream 1 decodeType=5 (16000 Hz, 1 ch)
+[ 816.56] audio: stream 1 command 5
+[ 816.56] call: stop on stream 1, gain 2.00x
+[ 816.57] mic: stopped, 9686 buffers taken, 5622 packets sent, peak level 32768 of 32767
+[ 816.98] audio: stream 1 decodeType=2 (44100 Hz, 2 ch)
+[ 957.24] call: gain 3.00x (saved)
+[ 964.53] call: start on stream 1, gain 3.00x
+[ 964.53] audio: stream 1 command 4
+[ 964.61] mic: car microphones (22050 Hz, 4 channels) -> adapter (16000 Hz mono), gain 4
+[ 964.61] mic: first buffer (2048 bytes)
+[ 965.01] audio: stream 1 decodeType=5 (16000 Hz, 1 ch)
+[1079.39] audio: stream 1 command 5
+[1079.39] call: stop on stream 1, gain 3.00x
+[1079.40] mic: stopped, 9888 buffers taken, 5739 packets sent, peak level 31392 of 32767
+[1079.69] audio: stream 1 decodeType=2 (44100 Hz, 2 ch)
+[1162.17] call: gain 3.50x (saved)
+[1171.63] audio: stream 1 command 4
+[1171.63] call: start on stream 1, gain 3.50x
+[1171.71] mic: car microphones (22050 Hz, 4 channels) -> adapter (16000 Hz mono), gain 4
+[1171.72] mic: first buffer (2048 bytes)
+[1172.08] audio: stream 1 decodeType=5 (16000 Hz, 1 ch)
+[1273.27] audio: stream 1 command 5
+[1273.27] call: stop on stream 1, gain 3.50x
+[1273.27] mic: stopped, 8748 buffers taken, 5078 packets sent, peak level 18174 of 32767
+[1273.56] audio: stream 1 decodeType=2 (44100 Hz, 2 ch)
+
+
+# Post-restart check: user confirmed the final verification as OK.
+# /var/carplay_callgain remained 3.50; startup version and configured gain were checked.
