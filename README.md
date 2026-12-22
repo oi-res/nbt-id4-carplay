@@ -9,26 +9,28 @@ This is a **maintained noncommercial fork** of [deeeznuds/nbt-id4-carplay](https
 This repository contains **release documentation, verified packages and validation evidence**. Daemon and plugin development lives in [oi-res/nbt-next-carplay](https://github.com/oi-res/nbt-next-carplay).
 
 > [!IMPORTANT]
-> **Current release: [v2026.12.21-rc.1](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.21-rc.1).** Download only `NBT-CarPlay-preopen-v3-clean-main.zip` from that release and verify the ZIP SHA-256 shown there. Files in `carplay/` and `dist/` are legacy payloads and do not contain the RC1 configuration.
+> **Current release: [v2026.12.22-rc.2](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.22-rc.2).** For a full installation use `NBT-CarPlay-preopen-v3-callgain-v2.zip`; for a verified RC1 installation, `NBT-CarPlay-callgain-v2-update.zip` updates only the daemon. Verify the ZIP SHA-256 shown on the release page. Files in `carplay/` and `dist/` are legacy payloads and do not contain the RC2 configuration.
 
 ## Quick start
 
 | What do you need? | Where to go |
 |---|---|
-| Install CarPlay for the first time | Download the RC1 ZIP, then follow the [Russian installation guide](docs/INSTALL-RU.md) from the beginning |
-| Update an existing installation | Use the same [installation and update guide](docs/INSTALL-RU.md); make backups before replacing files |
+| Install CarPlay for the first time | Download the full RC2 ZIP, then follow the [Russian installation guide](docs/INSTALL-RU.md) from the beginning |
+| Update verified RC1 to RC2 | Use the [RC1 → RC2 daemon-only guide](docs/UPDATE-RC1-RC2-RU.md) and the update ZIP |
+| Update another existing installation | Use the full [installation and update guide](docs/INSTALL-RU.md); make backups before replacing files |
+| Adjust incoming-call loudness | Read [`callgain=`: incoming-call gain](docs/CALLGAIN-RU.md); the default is unity gain |
 | Only enable the car microphone | Use the short [`mic=car` guide](docs/MIC-RU.md); reinstalling CarPlay is not required |
-| Check what was tested | Read the [validation summary and technical evidence](docs/PREOPEN-V3-VALIDATION.md) |
+| Check what was tested | Read the [RC1 video/guard evidence](docs/PREOPEN-V3-VALIDATION.md) and [RC2 callgain validation](docs/CALLGAIN-V2-VALIDATION.md) |
 | Understand the old installers and payloads | Read [Legacy payloads and installers](docs/LEGACY.md) |
 
-**Canonical documentation for RC1:** the online Russian installation guide linked above is authoritative for documentation corrections. The `INSTALL-RU.md` inside the original RC1 ZIP is an offline snapshot. If they differ, use the online version; do not substitute different binaries. Starting with the next release, the package and online guide should be generated from the same documented commit.
+**Canonical documentation for RC2:** the full package and online guide are generated from the same documented commit. Verify the release ZIP hash and do not substitute different binaries.
 
 ## Supported and tested environments
 
 | Item | Current status |
 |---|---|
 | Laptop | Windows 10/11, PowerShell 5.1 and OpenSSH client are documented |
-| macOS / Linux | No current RC1 installation guide; old installers must not be treated as RC1 |
+| macOS / Linux | No current RC2 installation guide; old installers must not be treated as RC2 |
 | Head unit | Original BMW NBT / iDrive ID4, QNX 6.5.0 x86 |
 | Actually tested hardware | One BMW X6 F16 2016 with `NBT-B069` |
 | Adapter | Carlinkit CPC200-CCPA-compatible adapter; other adapters remain unverified |
@@ -37,8 +39,9 @@ This repository contains **release documentation, verified packages and validati
 
 A successful test on one vehicle is **not a general compatibility promise**. Other head units, software levels and adapters are untested.
 
-## What RC1 changes for the user
+## What RC2 changes for the user
 
+- Adds optional persistent incoming-call gain (`callgain=1.0..4.0`), enabled only for telephone-format PCM during a call; the default `1.0` keeps unity gain.
 - Improves camera/PDC → CarPlay returns in the tested configuration, without the intermediate flash observed earlier.
 - Documents SSH activation of `mic=car` with the `miccar` flag, without reinstalling the package or resetting the adapter.
 - Adds lifecycle journaling and separate restart guards for the plugin and daemon.
@@ -46,7 +49,7 @@ A successful test on one vehicle is **not a general compatibility promise**. Oth
 
 A brief flash in the opposite **CarPlay → PDC** direction remains a known limitation. With the car microphone, the remote caller may hear their own echo.
 
-Technical names such as `preopen-v3`, `guard-v2`, WAL and IDR describe the implementation. They are not separate products or additional installation options; see the validation report for details.
+Technical names such as `callgain`, `preopen-v3`, `guard-v2`, WAL and IDR describe the implementation. They are not separate products or additional installation options; see the validation report for details.
 
 ## Preparation and safety
 
@@ -64,11 +67,11 @@ The installation guide explains the prerequisites in detail: unlocking root SSH,
 
 ## Verification status
 
-RC1 was built from source commit [`0970f54fcb8271822beec25d50b62ed43560a2da`](https://github.com/oi-res/nbt-next-carplay/commit/0970f54fcb8271822beec25d50b62ed43560a2da). The clean QNX build and host test suites passed. The exact fresh daemon then passed an on-car smoke test on the single configuration listed above.
+RC2 is based on the verified RC1 source and adds callgain through source commit [`0bee1f55a7d3d760a5f076f211dea28dd7a81f58`](https://github.com/oi-res/nbt-next-carplay/commit/0bee1f55a7d3d760a5f076f211dea28dd7a81f58), tree `824cf1867032f8c2906a2f2839f61662ba84e121`. The clean QNX build, dedicated callgain tests and complete host/HMI/guard suites passed.
 
-The test covered ordinary iDrive menu behavior, camera/PDC → CarPlay returns, full-size updating video, music and hands-free calls. No NBT restart, black screen or hang occurred during that session.
+The exact daemon passed on-car calls at gains 1.0, 2.0, 3.0 and 3.5. Call start/stop, telephone/music format transitions, microphone operation, unchanged post-call music level and persistence after restart were verified. RC1 camera/PDC and video evidence remains applicable because the plugin and decoder are unchanged.
 
-Component hashes, build details, known limits and the sanitized technical log are in the [validation report](docs/PREOPEN-V3-VALIDATION.md). Verify the **ZIP hash on the Releases page**; component hashes inside the validation report are not the ZIP hash.
+Component hashes, build details, known limits and sanitized evidence are in the [RC1 validation report](docs/PREOPEN-V3-VALIDATION.md) and [RC2 callgain validation](docs/CALLGAIN-V2-VALIDATION.md). Verify the **ZIP hash on the Releases page**; component hashes are not the ZIP hash.
 
 ## Repository map
 

@@ -3,13 +3,15 @@
 [Главная](../README.ru.md) | [Вся документация](README.md)
 
 > [!IMPORTANT]
-> **Релиз:** [v2026.12.21-rc.1](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.21-rc.1). Используйте только `NBT-CarPlay-preopen-v3-clean-main.zip` из этого релиза и сверьте SHA-256 ZIP со значением на странице релиза. Старые файлы из `carplay/` и `dist/` не заменяют этот пакет.
+> **Релиз:** [v2026.12.22-rc.2](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.22-rc.2). Используйте только `NBT-CarPlay-preopen-v3-callgain-v2.zip` из этого релиза и сверьте SHA-256 ZIP со значением на странице релиза. Старые файлы из `carplay/` и `dist/` не заменяют этот пакет.
 
-**Каноническая версия документации RC1:** эта онлайн-инструкция имеет приоритет для документационных исправлений. Вложенный в исходный ZIP `INSTALL-RU.md` является автономным снимком. При различиях используйте онлайн-текст, но не подменяйте бинарные файлы и их контрольные суммы.
+**Каноническая версия документации RC2:** эта онлайн-инструкция имеет приоритет для документационных исправлений. Вложенный в исходный ZIP `INSTALL-RU.md` является автономным снимком. При различиях используйте онлайн-текст, но не подменяйте бинарные файлы и их контрольные суммы.
 
 ## Выберите свой сценарий
 
-- **Первая установка или обновление:** выполняйте разделы 1–13 по порядку, затем включите автомобильный микрофон по [короткой инструкции](MIC-RU.md) и сделайте контрольный звонок.
+- **Первая установка или полное обновление:** выполняйте разделы 1–13 по порядку, затем включите автомобильный микрофон по [короткой инструкции](MIC-RU.md) и сделайте контрольный звонок.
+- **Проверенная RC1, нужно обновить только daemon до RC2:** используйте более короткую [инструкцию RC1 → RC2](UPDATE-RC1-RC2-RU.md).
+- **Нужно настроить громкость входящего звонка:** после установки откройте [инструкцию `callgain=`](CALLGAIN-RU.md); по умолчанию используется `1.0`, без усиления.
 - **CarPlay уже установлен, нужен только автомобильный микрофон:** переходите сразу к [отдельной инструкции `mic=car`](MIC-RU.md). Менять файлы, перезапускать NBT или сбрасывать адаптер не требуется.
 - **Нужно вернуть прежнюю версию:** используйте [раздел 16](#16-откат-после-обновления-существующей-установки) после обновления или [раздел 17](#17-откат-первой-установки-без-прежней-версии) после первой установки.
 
@@ -26,7 +28,7 @@
 
 ## 1. Что должно быть подготовлено
 
-Этот раздел основан на разделах [Before you install](https://github.com/deeeznuds/nbt-id4-carplay#before-you-install) и [Getting SSH access](https://github.com/deeeznuds/nbt-id4-carplay#getting-ssh-access) исходного репозитория, с учётом ограничений актуальной RC1-процедуры.
+Этот раздел основан на разделах [Before you install](https://github.com/deeeznuds/nbt-id4-carplay#before-you-install) и [Getting SSH access](https://github.com/deeeznuds/nbt-id4-carplay#getting-ssh-access) исходного репозитория, с учётом ограничений актуальной RC2-процедуры.
 
 ### 1.1. Головное устройство, адаптер и ноутбук
 
@@ -93,7 +95,7 @@ ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" root@169.254.199.99 'un
 
 ## 3. Состав установочного пакета
 
-Имя ZIP: `NBT-CarPlay-preopen-v3-clean-main.zip`. После распаковки должен получиться каталог `NBT-CarPlay-preopen-v3-clean-main` с такими установочными файлами:
+Имя ZIP: `NBT-CarPlay-preopen-v3-callgain-v2.zip`. После распаковки должен получиться каталог `NBT-CarPlay-preopen-v3-callgain-v2` с такими установочными файлами:
 
 ```text
 SHA256SUMS
@@ -108,13 +110,13 @@ plugin/libNbtCarPlay.so
 
 В пакете также должны находиться лицензии и Required Notice. `cpd.debug`, QNX toolchain и экспериментальные `stream-keep`/`idle-keep` не являются установочными файлами.
 
-ZIP опубликован в релизе `v2026.12.21-rc.1`. Если asset с таким именем недоступен или его состав отличается, остановитесь и скачайте пакет заново только из этого релиза. Не используйте старый тестовый ZIP или файлы с похожими именами из других источников.
+ZIP опубликован в релизе `v2026.12.22-rc.2`. Если asset с таким именем недоступен или его состав отличается, остановитесь и скачайте пакет заново только из этого релиза. Не используйте старый тестовый ZIP или файлы с похожими именами из других источников.
 
 ### Контрольные значения компонентов
 
 | Файл | SHA-256 | `cksum` и размер на NBT |
 |---|---|---|
-| `bin/cpd` | `659dbb1cfd5317f918de5cccbc58441a33ed0e9ea22b77150a4caca0f03cfc55` | `2983348199 2025280` |
+| `bin/cpd` | `7b6e5af89c3c726b7e06b4092533171e0f1008fc94999a940b9595acb2a22536` | `4270586115 2027728` |
 | `bin/nbt_decoder` | `2d5df6c57d27ce8d3eae9057c4a8a1b9eb1afeec0b0a060dce843fb06e3148e9` | `102603378 2018252` |
 | `plugin/NbtCarPlay.manifest` | `b011b33e32d3536a0be84029ee5b0ac64a253ba1ab0a4636e6c212cfba0d6556` | `2702077238 615` |
 | `plugin/NbtCarPlay.xml` | `6511fe26aa3a1feefefaa63f5d285a1479eabaa05b5e32bc418f3089bc4d06cd` | `1663431623 28701` |
@@ -122,18 +124,18 @@ ZIP опубликован в релизе `v2026.12.21-rc.1`. Если asset с
 | `plugin/NbtCarPlay_ALL_Texts.zip` | `bf520cd4ee2a5e4b1334957452a04177ce9b3721bfc8c7f42dbf664b5c995f14` | `1943871174 3891` |
 | `plugin/libNbtCarPlay.so` | `32bd3bac711602e08491fc556e6d48ab921f458f2abfabf1a6a1a36599495a8a` | `1724484724 36064` |
 
-Полный отчёт о сборке и автомобильной проверке: [PREOPEN-V3-VALIDATION.md](PREOPEN-V3-VALIDATION.md).
+Отчёты о сборке и автомобильных проверках: [PREOPEN-V3-VALIDATION.md](PREOPEN-V3-VALIDATION.md) и [CALLGAIN-V2-VALIDATION.md](CALLGAIN-V2-VALIDATION.md).
 
 ## 4. Распаковка и локальная проверка
 
-Используйте ZIP из Pre-release `v2026.12.21-rc.1` в Releases `oi-res/nbt-id4-carplay`. До распаковки сверьте SHA-256 самого ZIP со значением на странице выпуска.
+Используйте ZIP из Pre-release `v2026.12.22-rc.2` в Releases `oi-res/nbt-id4-carplay`. До распаковки сверьте SHA-256 самого ZIP со значением на странице выпуска.
 
 В **PowerShell 5.1**:
 
 ```powershell
 $Downloads = Join-Path $env:USERPROFILE 'Downloads'
-$Zip = Join-Path $Downloads 'NBT-CarPlay-preopen-v3-clean-main.zip'
-$Kit = Join-Path $Downloads 'NBT-CarPlay-preopen-v3-clean-main'
+$Zip = Join-Path $Downloads 'NBT-CarPlay-preopen-v3-callgain-v2.zip'
+$Kit = Join-Path $Downloads 'NBT-CarPlay-preopen-v3-callgain-v2'
 
 Test-Path -LiteralPath $Zip
 if (-not (Test-Path -LiteralPath $Kit)) {
@@ -204,7 +206,7 @@ ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" $NBT 'mkdir -p /var/opt
 При обновлении рабочей системы рекомендуется дополнительно скачать резервные копии на ноутбук. Это необязательно при первой установке, когда исходных файлов ещё нет. Используйте для этого только `cmd.exe` с бинарным `>` и сначала убедитесь по предыдущему выводу, что скачиваемый backup действительно существует:
 
 ```bat
-cd /d "%USERPROFILE%\Downloads\NBT-CarPlay-preopen-v3-clean-main"
+cd /d "%USERPROFILE%\Downloads\NBT-CarPlay-preopen-v3-callgain-v2"
 mkdir local-backup 2>NUL
 mkdir local-backup\plugin 2>NUL
 set NBT=root@169.254.199.99
@@ -228,7 +230,7 @@ Get-ChildItem -LiteralPath '.\local-backup', '.\local-backup\plugin' -File | Sel
 **Исключение: следующий блок выполняется в `cmd.exe`, поскольку используется бинарное `<`.** Каждая команда должна завершиться выводом ожидаемого `cksum`; отсутствие сообщения об ошибке само по себе не доказывает успешную загрузку.
 
 ```bat
-cd /d "%USERPROFILE%\Downloads\NBT-CarPlay-preopen-v3-clean-main"
+cd /d "%USERPROFILE%\Downloads\NBT-CarPlay-preopen-v3-callgain-v2"
 set NBT=root@169.254.199.99
 ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" %NBT% "mount -uw /fs/sda0 && cat > /fs/sda0/carplay/cpd.preopen-v3.new && chmod 755 /fs/sda0/carplay/cpd.preopen-v3.new && cksum /fs/sda0/carplay/cpd.preopen-v3.new" < bin\cpd
 ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" %NBT% "mount -uw /fs/sda0 && cat > /fs/sda0/carplay/nbt_decoder.preopen-v3.new && chmod 755 /fs/sda0/carplay/nbt_decoder.preopen-v3.new && cksum /fs/sda0/carplay/nbt_decoder.preopen-v3.new" < bin\nbt_decoder
@@ -237,7 +239,7 @@ ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" %NBT% "mount -uw /fs/sd
 Ожидаются:
 
 ```text
-2983348199 2025280 /fs/sda0/carplay/cpd.preopen-v3.new
+4270586115 2027728 /fs/sda0/carplay/cpd.preopen-v3.new
 102603378 2018252 /fs/sda0/carplay/nbt_decoder.preopen-v3.new
 ```
 
@@ -256,7 +258,7 @@ ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" $NBT 'rm -rf /var/opt/h
 **Следующий блок — снова исключение для `cmd.exe` из-за бинарного `<`:**
 
 ```bat
-cd /d "%USERPROFILE%\Downloads\NBT-CarPlay-preopen-v3-clean-main"
+cd /d "%USERPROFILE%\Downloads\NBT-CarPlay-preopen-v3-callgain-v2"
 set NBT=root@169.254.199.99
 ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" %NBT% "cat > /var/opt/hmi/data/rw/NbtCarPlay_preopen_v3_new/NbtCarPlay.manifest && cksum /var/opt/hmi/data/rw/NbtCarPlay_preopen_v3_new/NbtCarPlay.manifest" < plugin\NbtCarPlay.manifest
 ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" %NBT% "cat > /var/opt/hmi/data/rw/NbtCarPlay_preopen_v3_new/NbtCarPlay.xml && cksum /var/opt/hmi/data/rw/NbtCarPlay_preopen_v3_new/NbtCarPlay.xml" < plugin\NbtCarPlay.xml
@@ -291,7 +293,7 @@ ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" $NBT 'slay cpd; sleep 1
 ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" $NBT 'cd /fs/sda0/carplay && mv -f cpd.preopen-v3.new cpd && chmod 755 cpd && mv -f nbt_decoder.preopen-v3.new nbt_decoder && chmod 755 nbt_decoder && cksum cpd nbt_decoder'
 ```
 
-Ожидаются `2983348199 2025280` для `cpd` и `102603378 2018252` для `nbt_decoder`. Не запускайте их вручную.
+Ожидаются `4270586115 2027728` для `cpd` и `102603378 2018252` для `nbt_decoder`. Не запускайте их вручную.
 
 Затем активируйте все пять уже проверенных файлов плагина:
 
@@ -344,10 +346,10 @@ ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" $NBT 'echo ===FILES===;
 
 Ожидаются:
 
-- `cpd`: `2983348199 2025280`;
+- `cpd`: `4270586115 2027728`;
 - `nbt_decoder`: `102603378 2018252`;
 - `libNbtCarPlay.so`: `1724484724 36064`;
-- стартовая метка `preopen-v3`;
+- стартовая метка `preopen-v3-callgain-v2` и строка `call: configured gain …`;
 - `WAL visibility handle ready` и `WAL viewport mask available`;
 - один работающий `cpd`, `decoder.stale=0`, `state=running`;
 - `SIGNAL_ERRORS` → `none`;
@@ -407,7 +409,7 @@ hw: picture wanted, preopen ready, WAL window shown
 **Исключение для `cmd.exe`: текстовый результат сохраняется через `>`.**
 
 ```bat
-cd /d "%USERPROFILE%\Downloads\NBT-CarPlay-preopen-v3-clean-main"
+cd /d "%USERPROFILE%\Downloads\NBT-CarPlay-preopen-v3-callgain-v2"
 set NBT=root@169.254.199.99
 ssh -o "HostKeyAlgorithms=+ssh-rsa" -o "MACs=+hmac-sha1" %NBT% "echo ===CPD===; cat /dev/shmem/cpd.log; echo ===PLUGIN===; cat /dev/shmem/cpd-plugin.log; echo ===LIFECYCLE===; tail -100 /var/carplay.log; echo ===DECODER===; tail -450 /var/carplay_dec.log; echo ===FILES===; cksum /fs/sda0/carplay/cpd /fs/sda0/carplay/nbt_decoder /var/opt/hmi/data/rw/Plugins/NbtCarPlay/libNbtCarPlay.so; echo ===PREOPEN_FILE===; cat /dev/shmem/cpd-preopen 2>/dev/null || echo missing; echo ===STALE===; cat /dev/shmem/cpd-hw/decoder.stale; echo ===GUARD===; cd /var/opt/hmi/data/rw/Plugins/NbtCarPlay && for f in proven boots cpd-boots; do echo ===$f===; cat $f 2>/dev/null || echo missing; done; echo ===STATE===; cat /dev/shmem/cpd-hw/state" > "%USERPROFILE%\Downloads\preopen-v3-install-logs.txt"
 ```
