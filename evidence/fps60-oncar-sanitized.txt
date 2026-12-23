@@ -1,0 +1,97 @@
+NBT ID4 CarPlay wireless — fps60 on-car evidence, allowlisted excerpt
+Date: 2026-12-23
+Release candidate: v2026.12.23-rc.3
+Privacy: only technical lines are included. Phone/device identifiers, MAC/UUID, media metadata, names, credentials and personal Windows paths are excluded.
+
+=== EXACT FILES ===
+4270586115 2027728 /fs/sda0/carplay/cpd
+102603378 2018252 /fs/sda0/carplay/nbt_decoder
+551423502 36064 /var/opt/hmi/data/rw/Plugins/NbtCarPlay/libNbtCarPlay.so
+
+=== CPD ARGUMENTS: SEPARATE DIRECT CHECK ===
+213071 /fs/sda0/carplay/cpd 1280 480 60 cam=1052
+
+=== START AND GUARD STATE ===
+[14.33] cpd start (pid 213071, build Dec 22 2026 23:04:23, preopen-v3-callgain-v2)
+[14.35] call: configured gain 3.50x
+HWFAIL=absent
+decoder.stale=0
+proven=fps60-test1-2026.12.23
+boots=0
+cpd-boots=0
+state=running
+
+=== STEADY VIDEO: FIRST MEASUREMENT ===
+491.495 stats 5.0 s: 299 decoded (59.8/s), 300 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 16.0 ms (max 34.0), upload 3.5 ms (max 32.0)
+501.506 stats 5.0 s: 301 decoded (60.1/s), 301 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 0.5 ms (max 3.0), upload 0.2 ms (max 2.0)
+521.517 stats 5.0 s: 300 decoded (59.9/s), 300 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 1.1 ms (max 3.0), upload 0.2 ms (max 1.0)
+531.533 stats 5.0 s: 289 decoded (57.7/s), 291 shown (2 repeats), 0 replaced, 0 while hidden, 0 errors; decode 0.8 ms (max 11.0), upload 0.3 ms (max 1.0)
+546.554 stats 5.0 s: 301 decoded (60.0/s), 301 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 0.5 ms (max 2.0), upload 0.2 ms (max 2.0)
+571.578 stats 5.0 s: 300 decoded (59.9/s), 300 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 0.4 ms (max 3.0), upload 0.2 ms (max 2.0)
+
+The complete first sample contained 17 five-second intervals, 5070 decoded pictures over 85 seconds (59.6/s average), range 57.7–60.2/s. Every interval in that sample reported 0 replaced, 0 while hidden and 0 errors.
+
+=== STEADY VIDEO AND OCCASIONAL LOAD IN THE FULL LOG ===
+716.895 stats 5.0 s: 301 decoded (60.0/s), 301 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 0.6 ms (max 6.0), upload 0.2 ms (max 1.0)
+742.115 stats 5.0 s: 300 decoded (59.8/s), 301 shown (1 repeats), 0 replaced, 0 while hidden, 0 errors; decode 14.3 ms (max 36.0), upload 1.7 ms (max 23.0)
+747.116 stats 5.0 s: 300 decoded (60.0/s), 300 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 16.3 ms (max 36.0), upload 2.7 ms (max 26.0)
+757.828 stats 5.0 s: 300 decoded (59.8/s), 299 shown (0 repeats), 1 replaced, 0 while hidden, 0 errors; decode 1.4 ms (max 14.0), upload 0.3 ms (max 8.0)
+788.625 stats 5.0 s: 301 decoded (60.0/s), 301 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 16.3 ms (max 34.0), upload 2.2 ms (max 30.0)
+798.636 stats 5.0 s: 300 decoded (59.9/s), 299 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 16.3 ms (max 36.0), upload 2.5 ms (max 30.0)
+808.666 stats 5.0 s: 301 decoded (60.0/s), 300 shown (0 repeats), 1 replaced, 0 while hidden, 0 errors; decode 14.6 ms (max 32.0), upload 0.6 ms (max 24.0)
+833.728 stats 5.0 s: 301 decoded (60.0/s), 301 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 0.5 ms (max 2.0), upload 0.3 ms (max 2.0)
+873.778 stats 5.0 s: 300 decoded (60.0/s), 300 shown (0 repeats), 0 replaced, 0 while hidden, 0 errors; decode 13.5 ms (max 21.0), upload 0.2 ms (max 10.0)
+
+The two isolated replaced pictures above are retained deliberately; this is not a zero-drop claim for the full log. No decoder errors or hardware failures were reported. In complex scenes average decode time approached the 16.67 ms frame budget, with isolated maxima up to 37 ms.
+
+=== ORDINARY MENU: PAUSE, IDR-GATED RESUME, NO PREOPEN REQUIRED ===
+727.04 knob: key 0
+727.08 hold: iDrive left the hold page -> CarPlay hidden
+727.13 hw: video input paused, 0 queued packets cleared
+727.13 hw: picture hidden
+728.82 hold: iDrive is on the hold page -> CarPlay shown
+728.85 hw: video input resumed, key frame asked (gated=1143, queue cleared=0)
+728.91 hw: key frame asked for the decoder
+729.02 hw: key frame received, video gate open (1 non-key packets dropped)
+
+=== PDC RETURN: COMPLETE PREOPEN SEQUENCE ===
+750.750 hold focus 0
+750.802 PDCStatus 1
+750.803 parking view on, back wanted 1
+752.673 PDCStatus 2
+752.673 parking view off, back wanted 1
+752.674 preopen requested 0
+752.69 hw: preopen viewport masked to 1x1
+752.70 hw: video input resumed, key frame asked (gated=1420, queue cleared=0)
+752.70 hw: picture preopen, WAL window held invisible
+752.81 hw: key frame received, video gate open (2 non-key packets dropped)
+754.17 hold: iDrive is on the hold page -> CarPlay shown
+754.17 hw: preopen viewport restored
+754.17 hw: picture wanted, preopen ready, WAL window shown
+
+=== CAMERA/PARKING RETURN: SECOND COMPLETE PREOPEN SEQUENCE ===
+764.733 PDCStatus 1
+764.734 parking view on, back wanted 1
+773.478 PDCStatus 2
+773.479 parking view off, back wanted 1
+773.481 preopen requested 0
+773.51 hw: preopen viewport masked to 1x1
+773.51 hw: video input resumed, key frame asked (gated=1942, queue cleared=0)
+773.51 hw: picture preopen, WAL window held invisible
+773.60 hw: key frame received, video gate open (3 non-key packets dropped)
+774.74 hold: iDrive is on the hold page -> CarPlay shown
+774.74 hw: preopen viewport restored
+774.74 hw: picture wanted, preopen ready, WAL window shown
+
+Lower-rate statistics around these transitions coincide with window hidden/stream recreation intervals and are not treated as steady-state FPS measurements.
+
+=== CALL, CAR MICROPHONE AND MUSIC FORMAT RETURN ===
+803.71 call: start on stream 1, gain 3.50x
+803.80 mic: car microphones (22050 Hz, 4 channels) -> adapter (16000 Hz mono), gain 4
+804.25 audio: stream 1 decodeType=5 (16000 Hz, 1 ch)
+821.46 call: stop on stream 1, gain 3.50x
+821.47 mic: stopped, 1522 buffers taken, 883 packets sent, peak level 16201 of 32767
+821.69 audio: stream 1 decodeType=2 (44100 Hz, 2 ch)
+
+=== USER-REPORTED FUNCTIONAL RESULT ===
+The user reported smoother/faster apparent motion and normal ordinary-menu, PDC, camera, music and call behavior. No perceived delay, artifacts, restarts or hangs were reported. Rollback was not required.

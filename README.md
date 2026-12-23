@@ -9,28 +9,29 @@ This is a **maintained noncommercial fork** of [deeeznuds/nbt-id4-carplay](https
 This repository contains **release documentation, verified packages and validation evidence**. Daemon and plugin development lives in [oi-res/nbt-next-carplay](https://github.com/oi-res/nbt-next-carplay).
 
 > [!IMPORTANT]
-> **Current release: [v2026.12.22-rc.2](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.22-rc.2).** For a full installation use `NBT-CarPlay-preopen-v3-callgain-v2.zip`; for a verified RC1 installation, `NBT-CarPlay-callgain-v2-update.zip` updates only the daemon. Verify the ZIP SHA-256 shown on the release page. Files in `carplay/` and `dist/` are legacy payloads and do not contain the RC2 configuration.
+> **Current release: [v2026.12.23-rc.3](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.23-rc.3).** For a full installation use `NBT-CarPlay-preopen-v3-callgain-v2-fps60.zip`; for a verified RC2 installation, `NBT-CarPlay-fps60-update.zip` replaces only the plugin and requests 60 fps. Verify the ZIP SHA-256 shown on the release page. Files in `carplay/` and `dist/` are legacy payloads and do not contain the RC3 configuration.
 
 ## Quick start
 
 | What do you need? | Where to go |
 |---|---|
-| Install CarPlay for the first time | Download the full RC2 ZIP, then follow the [Russian installation guide](docs/INSTALL-RU.md) from the beginning |
-| Update verified RC1 to RC2 | Use the [RC1 → RC2 daemon-only guide](docs/UPDATE-RC1-RC2-RU.md) and the update ZIP |
+| Install CarPlay for the first time | Download the full RC3 ZIP, then follow the [Russian installation guide](docs/INSTALL-RU.md) from the beginning |
+| Update verified RC2 to RC3 | Use the [RC2 → RC3 plugin-only guide](docs/UPDATE-RC2-RC3-RU.md) and the update ZIP |
+| Update verified RC1 to RC2 | First use the [RC1 → RC2 daemon-only guide](docs/UPDATE-RC1-RC2-RU.md), then RC2 → RC3; alternatively perform a full RC3 installation |
 | Update another existing installation | Use the full [installation and update guide](docs/INSTALL-RU.md); make backups before replacing files |
 | Adjust incoming-call loudness | Read [`callgain=`: incoming-call gain](docs/CALLGAIN-RU.md); the default is unity gain |
 | Only enable the car microphone | Use the short [`mic=car` guide](docs/MIC-RU.md); reinstalling CarPlay is not required |
-| Check what was tested | Read the [RC1 video/guard evidence](docs/PREOPEN-V3-VALIDATION.md) and [RC2 callgain validation](docs/CALLGAIN-V2-VALIDATION.md) |
+| Check what was tested | Read the [RC3 60 fps validation](docs/FPS60-VALIDATION.md), [RC2 callgain validation](docs/CALLGAIN-V2-VALIDATION.md) and [RC1 video/guard evidence](docs/PREOPEN-V3-VALIDATION.md) |
 | Understand the old installers and payloads | Read [Legacy payloads and installers](docs/LEGACY.md) |
 
-**Canonical documentation for RC2:** the full package and online guide are generated from the same documented commit. Verify the release ZIP hash and do not substitute different binaries.
+**Canonical documentation for RC3:** the full package and online guide are generated from the same documented commit. Verify the release ZIP hash and do not substitute different binaries.
 
 ## Supported and tested environments
 
 | Item | Current status |
 |---|---|
 | Laptop | Windows 10/11, PowerShell 5.1 and OpenSSH client are documented |
-| macOS / Linux | No current RC2 installation guide; old installers must not be treated as RC2 |
+| macOS / Linux | No current RC3 installation guide; old installers must not be treated as RC3 |
 | Head unit | Original BMW NBT / iDrive ID4, QNX 6.5.0 x86 |
 | Actually tested hardware | One BMW X6 F16 2016 with `NBT-B069` |
 | Adapter | Carlinkit CPC200-CCPA-compatible adapter; other adapters remain unverified |
@@ -39,8 +40,10 @@ This repository contains **release documentation, verified packages and validati
 
 A successful test on one vehicle is **not a general compatibility promise**. Other head units, software levels and adapters are untested.
 
-## What RC2 changes for the user
+## What RC3 changes for the user
 
+- Requests **1280×480 at 60 fps instead of 30** from Carlinkit; the tested iPhone 17 / Carlinkit / NBT chain decoded and displayed approximately 60 frames/s and felt smoother.
+- Preserves the RC2 daemon, hardware decoder, settings and features; the RC2 → RC3 update replaces only the plugin.
 - Adds optional persistent incoming-call gain (`callgain=1.0..4.0`), enabled only for telephone-format PCM during a call; the default `1.0` keeps unity gain.
 - Improves camera/PDC → CarPlay returns in the tested configuration, without the intermediate flash observed earlier.
 - Documents SSH activation of `mic=car` with the `miccar` flag, without reinstalling the package or resetting the adapter.
@@ -67,11 +70,11 @@ The installation guide explains the prerequisites in detail: unlocking root SSH,
 
 ## Verification status
 
-RC2 is based on the verified RC1 source and adds callgain through source commit [`0bee1f55a7d3d760a5f076f211dea28dd7a81f58`](https://github.com/oi-res/nbt-next-carplay/commit/0bee1f55a7d3d760a5f076f211dea28dd7a81f58), tree `824cf1867032f8c2906a2f2839f61662ba84e121`. The clean QNX build, dedicated callgain tests and complete host/HMI/guard suites passed.
+RC3 is based on RC2 and adds the 60 fps request through source commit [`f13e6c9e50205ddd02e6a7ab3c80d8a86467608a`](https://github.com/oi-res/nbt-next-carplay/commit/f13e6c9e50205ddd02e6a7ab3c80d8a86467608a), tree `746fe83a53423050070e738025be0b9150a8c140`. The clean QNX build, reproducible byte-identical rebuild, complete host/HMI/guard suites and RC2 ABI comparison passed.
 
-The exact daemon passed on-car calls at gains 1.0, 2.0, 3.0 and 3.5. Call start/stop, telephone/music format transitions, microphone operation, unchanged post-call music level and persistence after restart were verified. RC1 camera/PDC and video evidence remains applicable because the plugin and decoder are unchanged.
+The exact plugin passed on-car validation: 5070 decoded pictures over the first 85 measurement seconds, averaging 59.6/s, hardware decoding without `HWFAIL`, and normal ordinary-menu, PDC, camera, music and call behavior. Two isolated replaced pictures are retained in the full evidence; there were no decoder errors. See the report for load and transition details.
 
-Component hashes, build details, known limits and sanitized evidence are in the [RC1 validation report](docs/PREOPEN-V3-VALIDATION.md) and [RC2 callgain validation](docs/CALLGAIN-V2-VALIDATION.md). Verify the **ZIP hash on the Releases page**; component hashes are not the ZIP hash.
+Component hashes, build details, known limits and sanitized evidence are in the [RC3 60 fps validation](docs/FPS60-VALIDATION.md), [RC2 callgain validation](docs/CALLGAIN-V2-VALIDATION.md) and [RC1 validation report](docs/PREOPEN-V3-VALIDATION.md). Verify the **ZIP hash on the Releases page**; component hashes are not the ZIP hash.
 
 ## Repository map
 

@@ -1,0 +1,315 @@
+ok   initially paused: non-key frame rejected
+ok   initially paused: even a key frame is not written while hidden
+ok   software path bypasses the gate and never dereferences its state
+ok   queue clear advances head to tail and resets depth
+ok   show: unpauses, requests one key frame and asks the dongle
+ok   return: P/B frames before IDR are rejected and waiting continues
+ok   return: first IDR is accepted and ends key-frame waiting
+ok   return: following non-key frames are accepted
+ok   already visible: no duplicate transition or forced resync
+ok   second hide: immediate pause and key-wait reset
+ok   second hide: queued packets are discarded and new input is rejected
+ok   second return: the same non-key-then-IDR sequence works
+ok   key retry: not before one second
+ok   key retry: fires at one second
+ok   key retry: never while hidden
+ok   key retry: stops after IDR
+ok   key retry: software path unaffected
+ok   Annex B: three-byte start code plus IDR
+ok   Annex B: four-byte start code plus IDR
+ok   Annex B: IDR found after SPS/PPS and mixed start codes
+ok   Annex B: non-IDR slices do not open the gate
+ok   Annex B: 0x65 without a start code is not IDR
+ok   Annex B: truncated and empty input are safe
+ok   Annex B: malformed NAL with forbidden bit set is rejected
+ok   Annex B: nal_ref_idc bits do not hide an IDR
+ok   software transition leaves all hardware-only state untouched
+video_gate: all passed (28 checks)
+ok   ordinary iDrive page stays hidden without an early request
+ok   ordinary menu return keeps the original direct show
+ok   ordinary menu exit returns directly to hidden
+ok   early request is refused without a WAL visibility handle
+ok   early request is refused without a phone session
+ok   early request is refused during the boot show gate
+ok   camera/PDC off starts hidden recreation
+ok   repeated request does not restart recreation
+ok   PDC on, MENU or another cancellation closes recreation again
+ok   phone session loss cancels recreation
+ok   boot gate cancellation closes recreation
+ok   hold focus alone does not expose an unready preopen window
+ok   hold focus plus IDR/settle readiness exposes the preopened window
+ok   normal focus wins even if the early request was cancelled
+ok   normal focus from hidden never waits for preopen readiness
+ok   session loss has priority over a stale focus request
+ok   boot gate has priority over a stale focus request
+ok   shown state does not depend on continued readiness
+ok   leaving the hold page after preopen hides normally
+ok   hidden state pauses H.264 input
+ok   preopen resumes H.264 input for recreation
+ok   shown state keeps H.264 input active
+ok   viewport mask needs WAL, setViewport and resetViewport: all present
+ok   viewport mask refused without a WAL handle
+ok   viewport mask refused without either viewport call
+ok   viewport mask is not refreshed outside preopen
+ok   viewport mask refresh uses the 20 ms boundary
+ok   viewport mask is not refreshed after the show
+ok   ordinary hidden state keeps the original 50 ms polling
+ok   preopen visibility is enforced every 2 ms
+ok   shown state returns to the original 50 ms polling
+preopen_policy: all passed (30 checks)
+ok   music alone passes unchanged
+ok   two streams are summed
+ok   sum saturates high
+ok   sum saturates low
+ok   second stream alone, short read padded with silence
+ok   instant duck: music 0.2 plus full notification
+ok   ramp down is gradual and reaches target
+ok   gain holds at target after ramp
+ok   ramp up restores full volume
+ok   volume above 1 clamped
+ok   negative volume clamped
+ok   NaN volume clamped
+ok   second stream has its own gain
+amix: all passed
+ok   inactive call gain passes telephony PCM unchanged
+ok   call start activates its audio stream
+ok   another stream is unchanged
+ok   navigation or Siri on another stream is unchanged
+ok   stereo music format is unchanged during a call
+ok   decode type without the mono guard is unchanged
+ok   active 16 kHz mono call PCM is amplified
+ok   amplified PCM saturates without overflow
+ok   stop from another stream does not end the call
+ok   matching call stop disables amplification
+ok   telephony PCM returns to unity after the call
+ok   observed car call start on stream 1 is accepted
+ok   stream 1 stereo music stays unchanged during the call
+ok   stream 1 stereo prompts stay unchanged during the call
+ok   observed stream 1 call PCM is amplified
+ok   observed car call stop on stream 1 is accepted
+ok   stream 1 mono audio after the call is unchanged
+ok   stream 1 music after the call is unchanged
+ok   a newer call start moves the active stream
+ok   previous call stream is no longer amplified
+ok   new call stream is amplified
+ok   session reset preserves the configured gain
+ok   gain below range is clamped to unity
+ok   gain above range is clamped to four
+ok   NaN gain is clamped to unity
+ok   persistent decimal value parses
+ok   surrounding whitespace is accepted
+ok   gain below one is rejected
+ok   gain above four is rejected
+ok   NaN setting is rejected
+ok   infinite setting is rejected
+ok   partial setting is rejected
+ok   empty setting is rejected
+callgain: all passed
+ok   44.1 -> 48 kHz,  1000 Hz: level +0.00 dB, clean to 89 dB (old way: -0.01 dB, 62 dB)
+ok   44.1 -> 48 kHz,  5000 Hz: level +0.00 dB, clean to 89 dB (old way: -0.37 dB, 34 dB)
+ok   44.1 -> 48 kHz, 10000 Hz: level +0.00 dB, clean to 89 dB (old way: -1.49 dB, 20 dB)
+ok   44.1 -> 48 kHz, 15000 Hz: level -0.00 dB, clean to 89 dB (old way: -3.44 dB, 11 dB)
+ok   44.1 -> 48 kHz, 18000 Hz: level +0.00 dB, clean to 88 dB (old way: -5.05 dB, 6 dB)
+ok   44.1 -> 48 kHz, 20000 Hz: level +0.00 dB, clean to 89 dB (old way: -6.33 dB, 3 dB)
+ok   packets of any size give the same samples as one piece
+ok   sample count follows the rate ratio
+ok   48 kHz in: passed through bit for bit
+ok   8000 Hz mono -> 48 kHz stereo, 1 kHz: level +0.00 dB, clean to 91 dB
+ok   16000 Hz mono -> 48 kHz stereo, 1 kHz: level +0.00 dB, clean to 91 dB
+ok   24000 Hz mono -> 48 kHz stereo, 1 kHz: level +0.00 dB, clean to 91 dB
+ok   48 -> 44.1 kHz, 10 kHz tone kept
+ok   full-scale square wave: no wrap-around, output saturates
+RESULT: PASS
+ok   1 kHz from microphones 0 and 1, gain 4: level 8000 of 8000, clean to 75 dB, channels 2 and 3 ignored
+ok   packets of 320 samples (20 ms at 16 kHz)
+ok   16 kHz sample count follows the rate ratio
+ok   3 kHz, gain 1: level kept
+ok   9.5 kHz (above what 16 kHz can carry) is removed: peak 1 of 8000
+ok   too loud: clipped at full scale, no wrap-around
+RESULT: PASS
+ok   device list read from the settings message
+ok   first device fields
+ok   second device with spaced JSON
+ok   connected phone read
+ok   connected phone moved to the top, list kept
+ok   state file text
+ok   no active line after unplug, order kept
+ok   unrelated settings change nothing
+ok   microphone of the car shown
+ok   microphone of the phone shown
+ok   plain paired list, one device
+ok   plain paired list, two devices, separator removed from a name
+ok   plain list ignored once the settings list is known
+ok   pairing and PIN shown while pairing
+ok   pairing ends when a phone connects
+ok   pairing cancelled
+ok   broken JSON does not crash, bad address skipped
+ok   device list capped
+adapter: all passed
+ok  : no event without a session
+ok  : no phone: open button and separator hidden
+ok  : entry page without a session: no event
+ok  : hold page without a session: picture stays hidden
+ok  : no session: no priority event
+ok  : session starts on the hold page: picture shown
+ok  : session: priority popup shown once, closed, closed again
+ok  : phone connected: open button and separator shown
+ok  : no event needed while the hold page has the focus
+ok  : session ends on the hold page: picture hidden
+ok  : session back: picture shown again
+[47262] triggerEvent 200
+ok  : BACK: one event 200 brings the hold page back
+ok  : BACK: picture never hidden
+[47964] triggerEvent 201
+ok  : second BACK right after the first return: sent at once
+ok  : second BACK: one event only
+ok  : second BACK: picture never hidden
+ok  : old key stamp + page left: hidden, not pulled back
+ok  : entry page with a session: no automatic jump
+ok  : button -> hold page: picture shown
+ok  : MENU: hidden
+ok  : MENU: not pulled back
+ok  : BACK then MENU: MENU wins
+[58920] triggerEvent 202
+ok  : new session: one automatic event
+ok  : camera took the screen: hidden
+[61930] triggerEvent 203
+[62933] triggerEvent 204
+ok  : camera gone: event
+ok  : camera gone with return wanted: early preopen requested
+ok  : camera gone after MENU: no return
+ok  : camera gone after MENU: no early preopen
+ok  : held before the parking view
+ok  : parking view: hidden
+ok  : parking view on: preopen cancelled
+ok  : preopen signal: no temporary rename file
+ok  : parking view: stays hidden while the hold page has the focus
+ok  : parking view off: shown again
+ok  : parking view off: early preopen requested before the return
+ok  : preopen signal: direct one-byte update leaves no temporary file
+ok  : parking view took the page: no event, hidden
+[73281] triggerEvent 205
+ok  : parking view off: no MENU request at once
+[74486] triggerEvent 206
+ok  : parking view off: event
+ok  : request not taken for a second: MENU asked from the daemon
+[75489] triggerEvent 207
+[76492] triggerEvent 208
+[77496] triggerEvent 209
+ok  : MENU asked once for one parking view
+[78399] triggerEvent 210
+[79904] triggerEvent 211
+[81409] triggerEvent 212
+[82914] triggerEvent 213
+[84419] triggerEvent 214
+[85924] triggerEvent 215
+[87430] triggerEvent 216
+[88935] triggerEvent 217
+[90440] triggerEvent 218
+[91945] triggerEvent 219
+[93450] triggerEvent 220
+[94955] triggerEvent 221
+[96461] triggerEvent 222
+[97966] triggerEvent 223
+ok  : fourteen BACK presses in a row: fourteen events, no loop guard
+ok  : fourteen BACK presses: picture still shown
+ok  : event pool: a new event for every request
+[174] triggerEvent 224
+ok  : parking view off: one event at once
+[1579] triggerEvent 225
+[2582] triggerEvent 226
+[3585] triggerEvent 227
+ok  : event not taken by the HMI: asked again until it is
+ok  : hold page has the focus: no more requests, shown
+[8801] triggerEvent 228
+[10106] triggerEvent 229
+ok  : sensors on and off twice: the return is still wanted
+ok  : back on the hold page: shown
+ok  : parking view over the held page: shown again without an event
+ok  : parking view over the held page: no MENU request
+[14722] triggerEvent 230
+ok  : request taken at once: no MENU request
+ok  : MENU during the parking view: no return
+ok  : entry page after MENU: no jump
+ok  : phone gone: open button hidden
+ok  : restart page without the question (HMI restored it): nothing happens
+ok  : question, cancel, then the restart page alone: nothing happens
+ok  : question then confirm: restart runs
+ok  : restart page again without a new question: nothing happens
+ok  : priority popup never sent again
+ok  : two car data handlers: parking sensors and headlights
+ok  : headlights on: night file
+ok  : error answer: night file kept
+ok  : headlights off: night file removed
+ok  : headlights value 2: night file
+ok  : no adapter state: 'no connections' shown, phone row and disconnect hidden
+ok  : no adapter state: name, saved list and car microphone hidden
+ok  : no adapter state: no text sent
+ok  : adapter name shown
+ok  : active phone: model, system, address; disconnect shown
+ok  : saved phone: Cyrillic name kept, emoji dropped
+ok  : two saved phones: two rows
+ok  : microphone: phone ticked
+ok  : unchanged state: nothing sent again
+ok  : no command without a press
+ok  : second row: connect that phone
+ok  : hidden row: nothing
+ok  : disconnect button
+ok  : microphone: adapter asked
+ok  : microphone: adapter ticked at once
+ok  : microphone: stays while the daemon applies it
+ok  : microphone: daemon did not take it, phone ticked again
+ok  : microphone: daemon took it, adapter stays ticked
+ok  : phone gone and list empty: rows hidden
+ok  : 'miccar' file: car microphone row shown
+ok  : microphone: car asked
+ok  : no 'miccar' file: row hidden
+ok  : pairing page opened from the entry page: pairing asked
+ok  : pairing page: adapter name and PIN shown
+ok  : popup over the pairing page: pairing goes on
+ok  : focus back: pairing not asked twice
+ok  : pairing page left: pairing stopped
+ok  : pairing page without the entry page first: nothing sent
+ok  : nothing to stop
+ok  : pairing again
+ok  : back on the entry page: pairing stopped
+ok  : reset page without the question: nothing
+ok  : question then confirm: factory reset asked
+ok  : reset page again without a new question: nothing
+RESULT: PASS
+ok  : unproven short start is counted
+ok  : unproven short start is counted
+ok  : unproven short start is counted
+ok  : three short unproven starts keep the menu disabled
+ok  : menu guard preserves the terminal counter
+ok  : menu refusal is journaled
+ok  : proof session creates the plugin
+ok  : stable start writes the build marker
+ok  : stable start clears boots
+ok  : proof event is journaled
+ok  : proven short start is allowed
+ok  : proven short start is allowed
+ok  : proven short start is allowed
+ok  : proven short starts never arm the menu guard
+ok  : proven build bypass is journaled
+ok  : a different build must prove itself again
+ok  : an HMI session without a phone does not arm the cpd guard
+ok  : phone session increments cpd-boots once
+ok  : phone session increments cpd-boots once
+ok  : phone session increments cpd-boots once
+ok  : cpd guard leaves the plugin menu alive
+ok  : the fourth cpd launch is refused
+ok  : cpd guard rearms itself for the next HMI session
+ok  : next HMI session starts with a rearmed cpd guard
+ok  : rearmed session does not refuse cpd
+ok  : stability test counts its phone session
+ok  : cpd stable timer starts after the proof interval
+ok  : stable phone session clears cpd-boots
+ok  : cpd-boots is zero after the stable interval
+ok  : phone appearing after the proof interval is still counted
+ok  : late phone starts the stability timer
+ok  : destroyed session cannot write proven later
+ok  : destroyed session cannot clear boots later
+ok  : no late proof event after destroy
+ok  : destroy completion is journaled
+GUARD RESULT: PASS

@@ -1,0 +1,44 @@
+diff --git a/plugin/src/carplay_hold_plugin.cpp b/plugin/src/carplay_hold_plugin.cpp
+index 129306a..b2fd707 100644
+--- a/plugin/src/carplay_hold_plugin.cpp
++++ b/plugin/src/carplay_hold_plugin.cpp
+@@ -92,7 +92,7 @@ const unsigned kMdlMic=745, kMdlName=750, kMdlActive=751, kMdlPin=752, kMdlDev=7
+ const unsigned kCmpFirst=800, kCmpCount=60;
+ const unsigned kCmpName=800, kCmpActive=803, kCmpNone=804, kCmpDisconnect=805, kCmpSaved=807, kCmpDev=810, kCmpMicCar=833, kCmpPairName=840, kCmpPin=841;
+ const int kDevs=8;
+-const char* const kBuildId="preopen-v2-2026.12.19";
++const char* const kBuildId="fps60-test1-2026.12.23";
+ #ifdef NBT_GUARD_TEST
+ const unsigned kProofSeconds=2, kCpdStableSeconds=3;
+ #else
+@@ -213,7 +213,7 @@ int launchCpd() {
+     inh.pgroup=SPAWN_NEWPGROUP;
+     sigfillset(&inh.sigdefault);
+     sigemptyset(&inh.sigmask);
+-    char* argv[]={(char*)bin,(char*)"1280",(char*)"480",(char*)"30",(char*)"cam=1052",0};
++    char* argv[]={(char*)bin,(char*)"1280",(char*)"480",(char*)"60",(char*)"cam=1052",0};
+     char* envp[]={(char*)"PATH=/bin:/usr/bin:/sbin:/usr/sbin:/opt/sys/bin",(char*)"LD_LIBRARY_PATH=/fs/sda0/lib:/opt/sys/lib",0};
+     pid_t pid=spawn(bin,3,fdmap,&inh,argv,envp);
+     close(nul);close(log);
+diff --git a/plugin/test/guard_harness.cpp b/plugin/test/guard_harness.cpp
+index 86071ae..8917192 100644
+--- a/plugin/test/guard_harness.cpp
++++ b/plugin/test/guard_harness.cpp
+@@ -70,7 +70,7 @@ static bool waitNumber(const char* name,int value,int timeoutMs){
+   char b[24]; snprintf(b,sizeof(b),"%d\n",value); return waitState(name,b,timeoutMs);
+ }
+ static bool waitLog(const char* event,int timeoutMs=3000){ return waitText("/var/carplay.log",event,timeoutMs); }
+-static void proven(){ putState("proven","preopen-v2-2026.12.19\n"); }
++static void proven(){ putState("proven","fps60-test1-2026.12.23\n"); }
+ int main(){
+   prepare();
+   clean();
+@@ -85,7 +85,7 @@ int main(){
+   clean();
+   bmw::IPluginApp* app=start();
+   ck(app!=0,"proof session creates the plugin");
+-  ck(waitState("proven","preopen-v2-2026.12.19",5000),"stable start writes the build marker");
++  ck(waitState("proven","fps60-test1-2026.12.23",5000),"stable start writes the build marker");
+   ck(waitNumber("boots",0,3000),"stable start clears boots");
+   ck(waitLog("event=version marked proven value=1"),"proof event is journaled");
+   stop(app);

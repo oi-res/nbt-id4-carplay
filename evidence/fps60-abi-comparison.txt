@@ -1,0 +1,134 @@
+RC2 NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libAppFramework.A.so]
+ 0x00000001 (NEEDED)                     Shared library: [libCoreFramework.A.so]
+ 0x00000001 (NEEDED)                     Shared library: [libcpp-ne.so.4]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+FPS60 NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libAppFramework.A.so]
+ 0x00000001 (NEEDED)                     Shared library: [libCoreFramework.A.so]
+ 0x00000001 (NEEDED)                     Shared library: [libcpp-ne.so.4]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+RC2 UNDEFINED
+
+_Jv_RegisterClasses
+_ZN3bmw11BasicStringIcEC1EPKc
+_ZN3bmw11BasicStringIcED1Ev
+_ZN3bmw11BasicStringItEC1EPKt
+_ZN3bmw11BasicStringItED1Ev
+_ZN3bmw6Parcel10setDataPosEj
+_ZN3bmw6ParcelC1Eb
+_ZN3bmw6TextIDC1Ej
+_ZN3bmw9PluginApp10addHandlerEjRKNS_8DelegateIbRKNS_6ParcelEvvvEE
+_ZN3bmw9PluginApp10addHandlerEjjRKNS_8DelegateIbRKNS_6ParcelEvvvEE
+_ZN3bmw9PluginApp11setPropertyEjjRKNS_6ParcelE
+_ZN3bmw9PluginApp11updateModelEjRKNS_11BasicStringItEE
+_ZN3bmw9PluginApp11updateModelEjRKNS_6TextIDE
+_ZN3bmw9PluginApp11updateModelEjb
+_ZN3bmw9PluginApp12triggerEventEj
+_ZN3bmw9PluginApp12triggerEventEjRKNS_6ParcelE
+_ZN3bmw9PluginApp4postEPNS_8RunnableEj
+_ZN3bmw9PluginAppC1ERNS_11IDispatcherENS_11BasicStringIcEERKNS_6BundleES7_
+_ZN3bmw9PluginAppD1Ev
+_ZNK3bmw6Parcel8readBoolERb
+_ZdlPv
+_Znwj
+__cxa_finalize
+__deregister_frame_info
+__get_errno_ptr
+__register_frame_info
+access
+atoi
+atoll
+bcmp
+clock_gettime
+close
+dlopen
+dlsym
+environ
+getpid
+memset
+open
+pthread_attr_destroy
+pthread_attr_init
+pthread_attr_setdetachstate
+pthread_create
+read
+rename
+sigemptyset
+sigfillset
+sleep
+snprintf
+spawn
+stat
+strcasecmp
+strchr
+strcmp
+strlen
+strncmp
+strstr
+sync
+truncate
+unlink
+write
+FPS60 UNDEFINED
+
+_Jv_RegisterClasses
+_ZN3bmw11BasicStringIcEC1EPKc
+_ZN3bmw11BasicStringIcED1Ev
+_ZN3bmw11BasicStringItEC1EPKt
+_ZN3bmw11BasicStringItED1Ev
+_ZN3bmw6Parcel10setDataPosEj
+_ZN3bmw6ParcelC1Eb
+_ZN3bmw6TextIDC1Ej
+_ZN3bmw9PluginApp10addHandlerEjRKNS_8DelegateIbRKNS_6ParcelEvvvEE
+_ZN3bmw9PluginApp10addHandlerEjjRKNS_8DelegateIbRKNS_6ParcelEvvvEE
+_ZN3bmw9PluginApp11setPropertyEjjRKNS_6ParcelE
+_ZN3bmw9PluginApp11updateModelEjRKNS_11BasicStringItEE
+_ZN3bmw9PluginApp11updateModelEjRKNS_6TextIDE
+_ZN3bmw9PluginApp11updateModelEjb
+_ZN3bmw9PluginApp12triggerEventEj
+_ZN3bmw9PluginApp12triggerEventEjRKNS_6ParcelE
+_ZN3bmw9PluginApp4postEPNS_8RunnableEj
+_ZN3bmw9PluginAppC1ERNS_11IDispatcherENS_11BasicStringIcEERKNS_6BundleES7_
+_ZN3bmw9PluginAppD1Ev
+_ZNK3bmw6Parcel8readBoolERb
+_ZdlPv
+_Znwj
+__cxa_finalize
+__deregister_frame_info
+__get_errno_ptr
+__register_frame_info
+access
+atoi
+atoll
+bcmp
+clock_gettime
+close
+dlopen
+dlsym
+environ
+getpid
+memset
+open
+pthread_attr_destroy
+pthread_attr_init
+pthread_attr_setdetachstate
+pthread_create
+read
+rename
+sigemptyset
+sigfillset
+sleep
+snprintf
+spawn
+stat
+strcasecmp
+strchr
+strcmp
+strlen
+strncmp
+strstr
+sync
+truncate
+unlink
+write
