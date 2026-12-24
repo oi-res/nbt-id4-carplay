@@ -1,0 +1,38 @@
+===FILES===
+ 615370039    2028464 /fs/sda0/carplay/cpd
+ 551423502      36064 /var/opt/hmi/data/rw/Plugins/NbtCarPlay/libNbtCarPlay.so
+===START===
+[ 14.15] cpd start (pid 213071, build Dec 25 2026 01:40:43, preopen-v3-callgain-v2-radiopause-v2-trackkeys-v1)
+===MFL===
+[  43.98] mfl: initial value 0xff ignored
+[ 156.35] mfl: wheel value 0x7e -> next track (204)
+[ 164.22] mfl: wheel value 0x80 -> previous track (205)
+[ 167.46] mfl: wheel value 0x80 -> previous track (205)
+[ 168.18] mfl: wheel value 0x80 -> previous track (205)
+[ 169.68] mfl: wheel value 0x7e -> next track (204)
+[ 177.77] mfl: wheel value 0x7e -> next track (204)
+[ 186.84] mfl: wheel value 0x80 -> previous track (205)
+[ 188.76] mfl: wheel value 0x80 -> previous track (205)
+[ 205.74] mfl: wheel value 0x7e -> next track (204)
+[ 207.36] mfl: wheel value 0x81 -> previous track (205)
+[ 209.22] mfl: wheel value 0x80 -> previous track (205)
+[ 211.80] mfl: wheel value 0x7e -> next track (204)
+===PANEL===
+[ 223.72] panel: next track (204)
+[ 228.25] panel: previous track (205)
+[ 230.62] panel: previous track (205)
+[ 243.39] panel: next track (204)
+[ 244.17] panel: next track (204)
+[ 245.48] panel: next track (204)
+[ 251.67] panel: previous track (205)
+[ 252.56] panel: previous track (205)
+===RADIO===
+[  14.15] cpd start (pid 213071, build Dec 25 2026 01:40:43, preopen-v3-callgain-v2-radiopause-v2-trackkeys-v1)
+[ 265.45] radio: CarPlay music paused, audio regrab cancelled
+[ 295.32] radio: CarPlay shown, factory audio kept
+===AROUTE===
+[  40.18] aroute: build 0xF6 -> ConnectionMaster 03/00 at 100E, own address 2032, send rc=0
+[ 302.93] aroute: build 0xF6 -> ConnectionMaster 03/00 at 100E, own address 2032, send rc=0
+===STATE===
+state=running
+0

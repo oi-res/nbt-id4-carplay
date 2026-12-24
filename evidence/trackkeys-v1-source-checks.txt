@@ -1,0 +1,16 @@
+RC4 source base: 6ee5a9a25cf69d0e7d6ae659932b4d810b82b6df
+RC4 source commit: 4c279699b03f2a27f5cfe7ab4552980278552188
+RC4 source tree: db007f195aedd8bf89350e9d50e03b3f0b90ed29
+Code identity against automotive-tested source: PASS
+Host/HMI/guard suite: PASS
+Clean QNX daemon build: PASS
+ELF NEEDED/undefined against tested cpd: IDENTICAL
+Source patch roundtrip from RC3 main: PASS
+Roundtrip tree: db007f195aedd8bf89350e9d50e03b3f0b90ed29
+
+Tested cpd: 615370039 2028464
+Tested SHA-256: 08cd1e4f55f7feb6d2834f94fe4f801900aeb49d3664ecd0fac7b605e2d2f3a4
+Clean rebuild: 2999099940 2028464
+Clean rebuild SHA-256: 99719476e670d6450f9f095ca50e3623b23e6d64f37af1f0530e10946b9f78c7
+The package ships the automotive-tested cpd, not the later rebuild.
+Byte-identical cross-directory reproducibility is not claimed.
