@@ -9,29 +9,29 @@ This is a **maintained noncommercial fork** of [deeeznuds/nbt-id4-carplay](https
 This repository contains **release documentation, verified packages and validation evidence**. Daemon and plugin development lives in [oi-res/nbt-next-carplay](https://github.com/oi-res/nbt-next-carplay).
 
 > [!IMPORTANT]
-> **Current release: [v2026.12.23-rc.3](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.23-rc.3).** For a full installation use `NBT-CarPlay-preopen-v3-callgain-v2-fps60.zip`; for a verified RC2 installation, `NBT-CarPlay-fps60-update.zip` replaces only the plugin and requests 60 fps. Verify the ZIP SHA-256 shown on the release page. Files in `carplay/` and `dist/` are legacy payloads and do not contain the RC3 configuration.
+> **Current release: [v2026.12.24-rc.4](https://github.com/oi-res/nbt-id4-carplay/releases/tag/v2026.12.24-rc.4).** Full package: `NBT-CarPlay-preopen-v3-callgain-v2-fps60-trackkeys.zip`; for a clean RC3 installation, `NBT-CarPlay-trackkeys-v1-update.zip` replaces only `cpd`. A separate direct upgrade guide covers the original deeeznuds installation. Verify the ZIP SHA-256 shown on the release page. Files in `carplay/` and `dist/` are legacy payloads and do not contain RC4.
 
 ## Quick start
 
 | What do you need? | Where to go |
 |---|---|
-| Install CarPlay for the first time | Download the full RC3 ZIP, then follow the [Russian installation guide](docs/INSTALL-RU.md) from the beginning |
-| Update verified RC2 to RC3 | Use the [RC2 → RC3 plugin-only guide](docs/UPDATE-RC2-RC3-RU.md) and the update ZIP |
-| Update verified RC1 to RC2 | First use the [RC1 → RC2 daemon-only guide](docs/UPDATE-RC1-RC2-RU.md), then RC2 → RC3; alternatively perform a full RC3 installation |
+| Install CarPlay for the first time | Download the full RC4 ZIP, then follow the [Russian installation guide](docs/INSTALL-RU.md) from the beginning |
+| Upgrade directly from the original deeeznuds version | Use the dedicated [deeeznuds → RC4 guide](docs/UPGRADE-FROM-ORIGINAL-RU.md); it verifies original hashes, creates backups and leaves the matching original decoder untouched |
+| Update clean verified RC3 to RC4 | Use the [RC3 → RC4 daemon-only guide](docs/UPDATE-RC3-RC4-RU.md) and the update ZIP |
 | Update another existing installation | Use the full [installation and update guide](docs/INSTALL-RU.md); make backups before replacing files |
 | Adjust incoming-call loudness | Read [`callgain=`: incoming-call gain](docs/CALLGAIN-RU.md); the default is unity gain |
 | Only enable the car microphone | Use the short [`mic=car` guide](docs/MIC-RU.md); reinstalling CarPlay is not required |
-| Check what was tested | Read the [RC3 60 fps validation](docs/FPS60-VALIDATION.md), [RC2 callgain validation](docs/CALLGAIN-V2-VALIDATION.md) and [RC1 video/guard evidence](docs/PREOPEN-V3-VALIDATION.md) |
+| Check what was tested | Read the [RC4 validation](docs/TRACKKEYS-V1-VALIDATION.md), [RC3 60 fps validation](docs/FPS60-VALIDATION.md), [RC2 callgain validation](docs/CALLGAIN-V2-VALIDATION.md) and [RC1 video/guard evidence](docs/PREOPEN-V3-VALIDATION.md) |
 | Understand the old installers and payloads | Read [Legacy payloads and installers](docs/LEGACY.md) |
 
-**Canonical documentation for RC3:** the full package and online guide are generated from the same documented commit. Verify the release ZIP hash and do not substitute different binaries.
+**Canonical documentation for RC4:** the full package and online guide are generated from the same documented commit. Verify the release ZIP hash and do not substitute different binaries.
 
 ## Supported and tested environments
 
 | Item | Current status |
 |---|---|
 | Laptop | Windows 10/11, PowerShell 5.1 and OpenSSH client are documented |
-| macOS / Linux | No current RC3 installation guide; old installers must not be treated as RC3 |
+| macOS / Linux | No current RC4 installation guide; old installers must not be treated as RC4 |
 | Head unit | Original BMW NBT / iDrive ID4, QNX 6.5.0 x86 |
 | Actually tested hardware | One BMW X6 F16 2016 with `NBT-B069` |
 | Adapter | Carlinkit CPC200-CCPA-compatible adapter; other adapters remain unverified |
@@ -40,23 +40,20 @@ This repository contains **release documentation, verified packages and validati
 
 A successful test on one vehicle is **not a general compatibility promise**. Other head units, software levels and adapters are untested.
 
-## What RC3 changes for the user
+## What RC4 changes for the user
 
-- Requests **1280×480 at 60 fps instead of 30** from Carlinkit; the tested iPhone 17 / Carlinkit / NBT chain decoded and displayed approximately 60 frames/s and felt smoother.
-- Preserves the RC2 daemon, hardware decoder, settings and features; the RC2 → RC3 update replaces only the plugin.
-- Adds optional persistent incoming-call gain (`callgain=1.0..4.0`), enabled only for telephone-format PCM during a call; the default `1.0` keeps unity gain.
-- Improves camera/PDC → CarPlay returns in the tested configuration, without the intermediate flash observed earlier.
-- Documents SSH activation of `mic=car` with the `miccar` flag, without reinstalling the package or resetting the adapter.
-- Adds lifecycle journaling and separate restart guards for the plugin and daemon.
-- Keeps the original hardware `nbt_decoder` unchanged.
+- **RADIO** pauses CarPlay music once and keeps the factory radio playing; one **MEDIA** press returns CarPlay music.
+- While factory radio is active, the roller, iDrive and CD-panel buttons do not change CarPlay tracks; camera/PDC returns keep radio audio.
+- One upward roller nudge selects the previous track and one downward nudge selects the next track.
+- The next/previous buttons beside the CD drive control CarPlay tracks, with release-edge deduplication and startup baseline suppression.
+- RC3's 60 fps request, `callgain=1.0..4.0`, PREOPEN, `mic=car` and the separate guards are preserved.
+- The original hardware `nbt_decoder` is unchanged; the direct deeeznuds → RC4 procedure does not replace it.
 
-A brief flash in the opposite **CarPlay → PDC** direction remains a known limitation. With the car microphone, the remote caller may hear their own echo.
-
-Technical names such as `callgain`, `preopen-v3`, `guard-v2`, WAL and IDR describe the implementation. They are not separate products or additional installation options; see the validation report for details.
+A brief flash in the opposite **CarPlay → PDC** direction remains a known limitation. With the car microphone, the remote caller may hear their own echo. The 60 fps value is an adapter request, not a universal guarantee.
 
 ## Preparation and safety
 
-The installation guide explains the prerequisites in detail: unlocking root SSH, `HU_NBT` coding, direct ENET connection and a fully booted NBT.
+The installation guides explain root SSH, `HU_NBT` coding, direct ENET connection and a fully booted NBT.
 
 > [!WARNING]
 > Use the software at your own risk. Keep the engine running during file operations and perform camera/PDC checks only while parked.
@@ -64,17 +61,17 @@ The installation guide explains the prerequisites in detail: unlocking root SSH,
 - Never start a second `cpd`; stop only `cpd` before replacing it.
 - **Do not stop or manually restart `nbt_decoder`.**
 - Do not use `shutdown`, `/sbin/shutdown`, `mmecli`, `appreset`, `sync` or battery disconnection as installation steps.
-- Upload to staging names, verify checksums and only then activate files with `mv`; do not overwrite a running daemon in place.
-- Keep backups and do not routinely delete `proven`, `boots`, `cpd-boots` or other diagnostic/guard state.
+- Upload to staging names, verify checksums and only then activate files with `mv`.
+- Keep backups and do not delete `proven`, `boots`, `cpd-boots`, `/var/carplay_hwfail` or other diagnostic/guard state.
 - After an error, black screen, restart or hang, stop testing and preserve logs instead of repeating transitions.
 
 ## Verification status
 
-RC3 is based on RC2 and adds the 60 fps request through source commit [`f13e6c9e50205ddd02e6a7ab3c80d8a86467608a`](https://github.com/oi-res/nbt-next-carplay/commit/f13e6c9e50205ddd02e6a7ab3c80d8a86467608a), tree `746fe83a53423050070e738025be0b9150a8c140`. The clean QNX build, reproducible byte-identical rebuild, complete host/HMI/guard suites and RC2 ABI comparison passed.
+RC4 is introduced by source commit [`4c279699b03f2a27f5cfe7ab4552980278552188`](https://github.com/oi-res/nbt-next-carplay/commit/4c279699b03f2a27f5cfe7ab4552980278552188), tree `db007f195aedd8bf89350e9d50e03b3f0b90ed29`. Fourteen new policy checks, complete host/HMI/guard suites, a clean QNX build, ELF NEEDED/undefined comparison and source patch roundtrip passed.
 
-The exact plugin passed on-car validation: 5070 decoded pictures over the first 85 measurement seconds, averaging 59.6/s, hardware decoding without `HWFAIL`, and normal ordinary-menu, PDC, camera, music and call behavior. Two isolated replaced pictures are retained in the full evidence; there were no decoder errors. See the report for load and transition details.
+The exact `cpd` passed on-car validation: single nudges and CD-panel buttons work without duplicates, there is no startup phantom track change, radio survives camera/PDC, and one MEDIA press returns CarPlay. Final state was `state=running`; the user reported no new picture or audio errors.
 
-Component hashes, build details, known limits and sanitized evidence are in the [RC3 60 fps validation](docs/FPS60-VALIDATION.md), [RC2 callgain validation](docs/CALLGAIN-V2-VALIDATION.md) and [RC1 validation report](docs/PREOPEN-V3-VALIDATION.md). Verify the **ZIP hash on the Releases page**; component hashes are not the ZIP hash.
+Tested `cpd`: SHA-256 `08cd1e4f55f7feb6d2834f94fe4f801900aeb49d3664ecd0fac7b605e2d2f3a4`, `cksum 615370039 2028464`. See the [RC4 validation](docs/TRACKKEYS-V1-VALIDATION.md) for details and sanitized evidence. Verify the **ZIP hash on the Releases page**; component hashes are not the ZIP hash.
 
 ## Repository map
 
